@@ -36,19 +36,24 @@ The client, broker, and workers can be running on completely different machines.
 
 If you are running the docker image, you start up a new container differently if you are planning to have it run the broker versus either the worker and client.  
 
-For the broker, we need to give the container a port to listen to for clients and workers to talk to it. If we decide to assign port 8080 for both the container and host, we'd do something like
+For the `broker`, we need to give the container a port to listen to for clients and workers to talk to it. If we decide to assign port 8080 for both the container and host, we'd do something like
 
     docker run -it -p 8080:8080 -v /tmp:/tmp larbys/ubdl:dev
 
-We also included the flag `-v /tmp:/tmp` to bind the host `/tmp` folder to the container's `/tmp` folder. This way we can have the container dump out a log file we can check.
+Included is the flag `-v /tmp:/tmp` used to bind the host `/tmp` folder to the container's `/tmp` folder. This way you can have the container dump out a log file you can check.
 
-For a worker or client, we do not need to assign a port (I don't think). So we simply use:
+For a `worker`, you do not need to assign a port (I don't think). So we simply use:
 
     docker run -it -v /tmp:/tmp larbys/ubdl:dev
 
-If you are setting up a broker or worker (or maybe even the client), you will start them up (instructios below), and then want to detach from the container, while leaving the container and the programs up and running. 
+Finally, for the client, you want to run as a user (above runs as `root` inside the container), so that any files you make belongs to you:
 
-To detach from a container, use:  CRTL+P,CRTL+Q
+    docker run -it -v /tmp:/tmp --user $(id -u):$(id -g) larbys/ubdl:dev
+ 
+
+If you are setting up a broker or worker (or maybe even the client), you will start them up (instructions below), and then want to detach from the container, while leaving the container and the programs up and running. 
+
+To detach from a container, use:  `CRTL+P`, `CRTL+Q`
 
 You can see that your container (or any other container) is still running by:
 
@@ -56,7 +61,7 @@ You can see that your container (or any other container) is still running by:
 
 You'll see something like the following:
 ```
-twongj01@rubin:~/working/larbys/ubdl/scripts$ docker ps
+$ docker ps
 CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS                    NAMES
 1e928ebea489        larbys/ubdl:dev     "/bin/bash"         4 hours ago         Up 4 hours          X.X.X.X:YYYY->YYYY/tcp   eager_hertz
 ```
@@ -111,8 +116,7 @@ Of course, change `8080` to the port you used.
 You can check if the broker is running by checking the log, you'll see something like
 
 ```
-> cat /tmp/server.log
-twongj01@rubin:~/working/larbys/ubdl/scripts$ head /tmp/server.log 
+$ cat /tmp/server.log 
 INFO:main:Starting the broker at tcp://*:8080
 INFO:ublarcvserver.majortomo.broker:MDP Broker starting up
 INFO:ublarcvserver.majortomo.broker:Broker listening on tcp://*:8080
@@ -130,7 +134,7 @@ Note that the extra `DEBUG` info is only printed if you use the flag `-d` in the
 For reference, here is the help from the server command:
 
 ```
-twongj01@rubin:~/working/larbys/ubdl/scripts$ ./start_ublarcvserver_broker.py -h
+$ ./start_ublarcvserver_broker.py -h
 usage: start_ublarcvserver_broker.py [-h] [-l LOGFILE] [-d] port
 
 positional arguments:
@@ -157,7 +161,7 @@ Note that workers are created in sets of three, one for each plane.
 For reference, the arguments are listed below:
 
 ```
-twongj01@rubin:~/working/larbys/ubdl/scripts$ ./start_ublarcvserver_worker.py -h
+$ ./start_ublarcvserver_worker.py -h
 usage: start_ublarcvserver_worker.py [-h] [-l LOGFILE] [-d] [-w WEIGHTS_DIR]
                                      [-m MODE] [-b BATCH_SIZE]
                                      [-n NUM_WORKERS]
