@@ -1,0 +1,185 @@
+last edit: 3/10/2019
+
+# Getting started
+
+First, you either have to build the entirety of the `ubdl` repository or you are using the ubdl container.
+
+For this tutorial page, we will assume we will use the container. (It's a nice place to start as all the dependencies are included in container. It is also the method we use to run the worker and broker on the Tufts cluster.)
+
+You can get the container following the instructions in the [larbys-containers](https://github.com/larbys/larbys-containers) repo. Or you can download it from either:
+
+docker
+
+    docker pull larbys/ubdl:dev
+
+or singularity hub
+
+    (to do)
+
+The (singularity) container is also on the Tufts cluster at
+
+    /cluster/tufts/wongjiradlab/larbys/larbys-containers/
+
+# Introduction
+
+Running SSNet using the `USSNet` server tools involves running three pieces:
+
+* one or more workers: the workers receive sets of images, send them through the network, and replies with images containing the network predictions
+* the broker: the broker acts as a middle-man/coordinator by taking client requests for jobs and tracking workers to which to send jobs.
+* clients: clients open a larcv root file (and larlite opreco file), and for each entry: read the images from the file, crops out the parts we want to pass through ssnet, sends the images to the broker, gets back the network output, and stores the output back into an output larcv file.
+
+The client, broker, and workers can be running on completely different machines.  This allows us to distribute the SSNet workload across many different machines with GPUs.  Also, the workers can come and go as needed (or if fails and restarts). This helps in making the system more stable and flexible.
+
+# Starting up the containers
+
+## docker
+
+If you are running the docker image, you start up a new container differently if you are planning to have it run the broker versus either the worker and client.  
+
+For the broker, we need to give the container a port to listen to for clients and workers to talk to it. If we decide to assign port 8080 for both the container and host, we'd do something like
+
+    docker run -it -p 8080:8080 -v /tmp:/tmp larbys/ubdl:dev
+
+We also included the flag `-v /tmp:/tmp` to bind the host `/tmp` folder to the container's `/tmp` folder. This way we can have the container dump out a log file we can check.
+
+For a worker or client, we do not need to assign a port (I don't think). So we simply use:
+
+    docker run -it -v /tmp:/tmp larbys/ubdl:dev
+
+If you are setting up a broker or worker (or maybe even the client), you will start them up (instructios below), and then want to detach from the container, while leaving the container and the programs up and running. 
+
+To detach from a container, use:  CRTL+P,CRTL+Q
+
+You can see that your container (or any other container) is still running by:
+
+    docker ps
+
+You'll see something like the following:
+```
+twongj01@rubin:~/working/larbys/ubdl/scripts$ docker ps
+CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS                    NAMES
+1e928ebea489        larbys/ubdl:dev     "/bin/bash"         4 hours ago         Up 4 hours          X.X.X.X:YYYY->YYYY/tcp   eager_hertz
+```
+
+If you want to see stopped containers
+
+    docker ps -a
+
+To reattach to the container if it's still running, use
+
+    docker attach eager_hertz
+
+where, of course, the label `eager_hertz` will be different for your container.
+
+If you had stopped the container for whatever reason (you leave the container using `exit` or CRTL+D), you have to restart the container before reattching
+
+    docker start eager_hertz
+    docker attach eager_hertz
+
+# Setting up the shell to run the code
+
+To set up the environment variables in all cases, we do
+
+    cd /usr/local/ubdl/scripts
+    source setenv_ublarcvserver.sh
+
+You will see the following at the end
+
+```
+Ready to go.
+ Run ./start_ublarcvserver_broker.py to start the server
+ Run ./start_ubssnet_worker.py to start a worker
+ Run ./start_ubssnet_client.py to start a client
+```
+
+You might also see a warning to download the weights file. You only need to do that if you are using the container to run a worker. To do that
+
+    cd ../ublarcvserver/networks/pytorch-uresnet/weights
+    source get_weights.sh $USER
+
+# Running the code
+
+## running the broker
+
+Assuming you used the port `8080` when starting the container for the broker, do
+
+   cd /usr/local/ubdl/scripts/
+   ./start_ublarcvserver_broker.py -l /tmp/server.log 8080
+
+Of course, change `8080` to the port you used.
+
+You can check if the broker is running by checking the log, you'll see something like
+
+```
+> cat /tmp/server.log
+twongj01@rubin:~/working/larbys/ubdl/scripts$ head /tmp/server.log 
+INFO:main:Starting the broker at tcp://*:8080
+INFO:ublarcvserver.majortomo.broker:MDP Broker starting up
+INFO:ublarcvserver.majortomo.broker:Broker listening on tcp://*:8080
+DEBUG:ublarcvserver.majortomo.broker:Got message of 5 frames
+INFO:ublarcvserver.majortomo.broker:Got READY from worker: 1804289383
+DEBUG:ublarcvserver.majortomo.broker:Got message of 5 frames
+INFO:ublarcvserver.majortomo.broker:Got READY from worker: 1804289384
+DEBUG:ublarcvserver.majortomo.broker:Got message of 5 frames
+INFO:ublarcvserver.majortomo.broker:Got READY from worker: 1804289385
+DEBUG:ublarcvserver.majortomo.broker:Got message of 4 frames
+```
+
+Note that the extra `DEBUG` info is only printed if you use the flag `-d` in the start broker command.
+
+For reference, here is the help from the server command:
+
+```
+twongj01@rubin:~/working/larbys/ubdl/scripts$ ./start_ublarcvserver_broker.py -h
+usage: start_ublarcvserver_broker.py [-h] [-l LOGFILE] [-d] port
+
+positional arguments:
+  port                  port the broker will listen on
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -l LOGFILE, --logfile LOGFILE
+                        where the log file is writen to
+  -d, --debug           set logger level to debug
+```
+
+## running a worker
+
+    cd /usr/local/ubdl/scripts
+    ./start_ublarcvserver_worker.py -l /tmp/worker.log tcp://X.X.X.X:8080
+
+Where `X.X.X.X` is the IP-address of the broker machine, and `8080` is the port the broker is listening on.
+
+There are a number of options for the worker. Mainly one can choose to set if the network is run on the GPU or CPU using `-m cuda` or `-m cpu`, respectively.  You can also change the batch size (default=`1`) and the number of workers to launch (default=`1`).
+
+Note that workers are created in sets of three, one for each plane.
+
+For reference, the arguments are listed below:
+
+```
+twongj01@rubin:~/working/larbys/ubdl/scripts$ ./start_ublarcvserver_worker.py -h
+usage: start_ublarcvserver_worker.py [-h] [-l LOGFILE] [-d] [-w WEIGHTS_DIR]
+                                     [-m MODE] [-b BATCH_SIZE]
+                                     [-n NUM_WORKERS]
+                                     brokeraddr
+
+positional arguments:
+  brokeraddr            Broker Address
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -l LOGFILE, --logfile LOGFILE
+                        where the log file is writen to
+  -d, --debug           set logger level to debug
+  -w WEIGHTS_DIR, --weights-dir WEIGHTS_DIR
+                        directory where weights can be found
+  -m MODE, --mode MODE  run with device. either 'cuda' or 'cpu'
+  -b BATCH_SIZE, --batch-size BATCH_SIZE
+                        batch size for each worker
+  -n NUM_WORKERS, --num_workers NUM_WORKERS
+                        number of workers to launch
+
+```
+## running a client
+
+(still needs argparse interface)
