@@ -4,7 +4,8 @@ last edit: 3/10/2019
 
 First, you either have to build the entirety of the `ubdl` repository or use the ubdl container.
 
-For this tutorial page, we will assume we will use the container. (It's a nice place to start as all the dependencies are included in container. It is also the method we use to run the worker and broker on the Tufts cluster.)
+For this tutorial page, we will assume you are using the container. The instructions, however, are similar. 
+ Mostly instead of being in `/usr/local/ubdl`, the scripts we refer to will just be wherever you put the `ubdl` repository. The biggest difference is making sure the dependencies are installed and having the scripts point to them.  In the container, all of this will be done for you. Note, also, that on the Tufts cluster, you will often be running the code in a container.
 
 You can get the container following the instructions in the [larbys-containers](https://github.com/larbys/larbys-containers) repo. Or you can download it from either:
 
