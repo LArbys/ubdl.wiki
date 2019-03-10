@@ -2,7 +2,7 @@ last edit: 3/10/2019
 
 # Getting started
 
-First, you either have to build the entirety of the `ubdl` repository or you are using the ubdl container.
+First, you either have to build the entirety of the `ubdl` repository or use the ubdl container.
 
 For this tutorial page, we will assume we will use the container. (It's a nice place to start as all the dependencies are included in container. It is also the method we use to run the worker and broker on the Tufts cluster.)
 
