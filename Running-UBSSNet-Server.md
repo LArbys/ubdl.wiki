@@ -15,7 +15,7 @@ docker
 
 or singularity hub
 
-    (to do)
+    singularity pull shub://LArbys/larbys-containers:ubdldev
 
 The (singularity) container is also on the Tufts cluster at
 
