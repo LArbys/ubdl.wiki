@@ -109,8 +109,8 @@ You might also see a warning to download the weights file. You only need to do t
 
 Assuming you used the port `8080` when starting the container for the broker, do
 
-   cd /usr/local/ubdl/scripts/
-   ./start_ublarcvserver_broker.py -l /tmp/server.log 8080
+    cd /usr/local/ubdl/scripts/
+    ./start_ublarcvserver_broker.py -l /tmp/server.log 8080
 
 Of course, change `8080` to the port you used.
 
@@ -186,5 +186,48 @@ optional arguments:
 
 ```
 ## running a client
+ 
+The input to a client job is
 
-(still needs argparse interface)
+* `supera` larcv file: this contains the wire values in image format. usually, this means there is the tree `image2d_wire_tree` in the file
+* `opreco` larlite file: this contains the optical flashes. The client, as written, uses the location of the optical flashes occuring in-time with the beam to define the regions of the image that will be sent to the workers for ssnet to process. The tree it looks for is `opflash_simpleFlashBeam_tree`.
+
+If you can connect to the broker machine without ssh, run
+
+    python run_ubssnet_client.py -o [myoutput.root] tcp://[brokeraddress]:[port] [supera.root] [opreco.root]
+
+where everything in brackets (`[]`) depends on your setup.
+
+If you have to connect to the broker machine via `ssh` (or some machine that can see the broker machine), use
+
+    python run_ubssnet_client.py -t [sshmachine] -u [sshusername] -o [myoutput.root] tcp://[brokeraddress]:[port] [supera.root] [opreco.root]
+
+
+```
+twongjirad@blade:~/working/larbys/ubdl/scripts$ python run_ubssnet_client.py -h
+usage: run_ubssnet_client.py [-h] -o OUTPUT [-l LOGFILE] [-d] [-t SSH_TUNNEL]
+                             [-u SSH_USER] [-a ADC] [-p OPFLASH] [-r]
+                             brokeraddr supera opreco
+
+positional arguments:
+  brokeraddr            Broker Address
+  supera                input larcv supera file
+  opreco                input larlite opreco file
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -o OUTPUT, --output OUTPUT
+                        output file
+  -l LOGFILE, --logfile LOGFILE
+                        where the log file is writen to
+  -d, --debug           set logger level to debug
+  -t SSH_TUNNEL, --ssh-tunnel SSH_TUNNEL
+                        Tunnel using SSH through the given address
+  -u SSH_USER, --ssh-user SSH_USER
+                        username for ssh tunnel command
+  -a ADC, --adc ADC     ADC image producer name
+  -p OPFLASH, --opflash OPFLASH
+                        opflash producer name
+  -r, --tick-backwards  larcv images stored in tick-backwards format. typical
+                        for older files.
+```
