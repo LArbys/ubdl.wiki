@@ -202,6 +202,9 @@ If you have to connect to the broker machine via `ssh` (or some machine that can
 
     python run_ubssnet_client.py -t [sshmachine] -u [sshusername] -o [myoutput.root] tcp://[brokeraddress]:[port] [supera.root] [opreco.root]
 
+Here is the full argument list.
+
+NOTE: if your input supera file is made using `larcv1` tools, you NEED to supply the `-r` flag.  `larcv1` files store the data such that the values in the row dimensions proceeds in reverse-time order.  By using `-r`, after the image is read in, the rows are reversed to put them into forward-time order, which is now the standard. Anything made at FNAL will be old `larcv1` format and will be in reverse-time order.
 
 ```
 twongjirad@blade:~/working/larbys/ubdl/scripts$ python run_ubssnet_client.py -h
