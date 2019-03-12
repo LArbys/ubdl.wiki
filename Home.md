@@ -10,7 +10,7 @@ This is if you want to build everything yourself.  You also have the option to b
 # Container
 
 * Description of the container for this code and how to get one is [here](https://github.com/larbys/larbys-containers)
-* How to build your development copy of `ubdl` using the libraries in the containers.
+* How to [build your own development copy](https://github.com/LArbys/ubdl/wiki/Build-development-copy-of-UBDL-with-container) of `ubdl` using the libraries in the containers.
 
 # Server
 
