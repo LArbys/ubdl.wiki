@@ -6,6 +6,8 @@ You can use either `docker` or `singularity` to do this. There are pros/cons to 
 
 # docker
 
+(to be added)
+
 # singularity
 
 First, get a copy via
@@ -14,11 +16,11 @@ First, get a copy via
 
 Or, if on the Tufts cluster, you can find a copy at
 
-    /cluster/tufts/wongjiradlab/larbys/larbys-container/
+    /cluster/tufts/wongjiradlab/larbys/larbys-containers/
 
 As a concrete example, we'll assume to be on the Tufts cluster.
 
-First, go to your userspace in the wongjiradlab folder. It is usually your username in the wongjiradlab folder.
+First, go to your userspace in the `wongjiradlab` folder. It is usually your username in the `wongjiradlab` folder:
     
     cd /cluster/tufts/wongjiradlab/twongj01
 
@@ -30,9 +32,19 @@ If you forgot the recursive tag, go into the folder and run
 
     git submodule init
     git submodule update
-    cd ublarcvserve
+    cd ublarcvserver
     git submodule init
     git submodule update
+
+## simple script
+
+If on the Tufts cluster, there is a script in the `scripts` directory to build your local copy:
+
+    sbatch scripts/tufts_submit_build.sh
+
+This launches a grid job which runs the `buildall.sh` script inside the container.
+
+## by hand
 
 If on the Tufts cluster, need to load singularity module (only done once per new shell)
 
@@ -40,15 +52,15 @@ If on the Tufts cluster, need to load singularity module (only done once per new
 
 Now start the container
 
-    singularity shell /cluster/tufts/wongjiradlab/larbys/larbys-containers/ubdl_singularity_031118.img
+    singularity shell /cluster/tufts/wongjiradlab/larbys/larbys-containers/ubdl_singularity_031219.img
 
 You'll get a prompt. Type `bash` to start a bash shell. It'll go something like
 
 ```
-[twongj01@login001 larbys-containers]$ singularity shell /cluster/tufts/wongjiradlab/larbys/larbys-containers/ubdl_singularity_031118.img
+[twongj01@login001 larbys-containers]$ singularity shell /cluster/tufts/wongjiradlab/larbys/larbys-containers/ubdl_singularity_031219.img
 Singularity: Invoking an interactive shell within container...
 
-Singularity ubdl_singularity_031118.img:~> bash
+Singularity ubdl_singularity_031219.img:~> bash
 twongj01@login001:~$ 
 ```
 
@@ -82,6 +94,6 @@ Then run the build script
 
     source buildall.sh
 
-Should be it.
+Should be it in principle.
 
     
