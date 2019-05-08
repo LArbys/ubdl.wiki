@@ -126,6 +126,9 @@ twongj01@meitner:/media/disk1/larbys/py3_ubdl$ which root
 Then go to the mask rcnn folder and setup the environment for this worker application.
 
 ```
+
+cd  /media/disk1/larbys/py3_ubdl/ublarcvserver
+source configure.sh
 cd /media/disk1/larbys/py3_ubdl/ublarcvserver/app/ubmrcnn
 source setenv.sh
 ```
@@ -204,11 +207,17 @@ Now lets start the other workers.  Remember to put one plane per one gpu for now
 Start a new screen (CTRL+A, C)
 ```
 cd /media/disk1/larbys/py3_ubdl
-source setenv_meitner.sh
+source meitner_setenv.sh
 source configure.sh
 cd ublarcvserver
-source setenv.sh
+source configure.sh
 cd app/ubmrcnn
 source setenv.sh
-python start_ublarcvserver_ubmrcnn_worker.py -w $PWD -l worker.log -d -m 1 -p 1 -b 1 -t fastx-dev.cluster.tufts.edu -u twongj01 tcp://10.246.81.72:6000
+python start_ublarcvserver_ubmrcnn_worker.py -w $PWD -l worker_p1.log -d -m 1 -p 1 -b 1 -t fastx-dev.cluster.tufts.edu -u twongj01 tcp://10.246.81.72:6000
+```
+
+for plane 2, replace the last command with:
+
+```
+python start_ublarcvserver_ubmrcnn_worker.py -w $PWD -l worker_p2.log -d -m 2 -p 2 -b 1 -t fastx-dev.cluster.tufts.edu -u twongj01 tcp://10.246.81.72:6000
 ```
