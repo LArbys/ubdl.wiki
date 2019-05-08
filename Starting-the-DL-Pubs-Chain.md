@@ -35,4 +35,46 @@ If the daemon is OFF you'll see something like this
 Otherwise, you will not see the last three lines.
 
 
+## Start the server
+
+### Check if its already running
+Probably, the first thing to do is check if server is running (multiple servers probably mean chaos).
+We dump out the list of jobs and grep for the broker name.
+
+```
+squeue | grep ubdl_se
+```
+
+### Start the server
+
+The server scripts are here:
+
+```
+/cluster/tufts/wongjiradlab/larbys/pubs/dlleepubs/ubdlserver
+```
+
+To start
+
+```
+cd /cluster/tufts/wongjiradlab/larbys/pubs/dlleepubs/ubdlserver
+rm ubdl_server.log
+sbatch submit_broker.sh
+```
+
+You can check if it's running by:
+
+```
+[twongj01@fastx-dev ubdlserver]$ squeue | grep ubdl_ser
+  37743758       gpu ubdl_ser twongj01  R       0:07      1 pgpu02
+```
+
+note, if you cannot get a job slot, you can change the machine (but that requires updating worker scripts to use the IP address of the new server machine.)
+
+IP addresses are
+
+| Machine | IP address |
+| ------- | ------------- | 
+| pgpu02  | 10.246.81.72 |
+| pgpu03  | 10.246.81.73 | 
+
 
