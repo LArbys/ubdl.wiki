@@ -151,3 +151,18 @@ python start_ublarcvserver_ubmrcnn_worker.py -w $PWD -l worker.log -d -m 0 -p 0 
 ```
 
 It should ask for your ssh password to fastx-dev.
+
+Check the log to see things are working:
+
+```
+twongj01@meitner:/media/disk1/larbys/py3_ubdl/ublarcvserver/app/ubmrcnn$ tail -f worker.log 
+...
+DEBUG:b'ubmrcnn_plane0':0:Got heartbeat message from broker
+DEBUG:b'ubmrcnn_plane0':0:Got message of 3 frames
+DEBUG:b'ubmrcnn_plane0':0:Got heartbeat message from broker
+DEBUG:b'ubmrcnn_plane0':0:Sending HEARTBEAT to broker
+DEBUG:b'ubmrcnn_plane0':0:Receive timed out after 2500 ms
+DEBUG:b'ubmrcnn_plane0':0:Sending HEARTBEAT to broker
+DEBUG:b'ubmrcnn_plane0':0:Got message of 3 frames
+DEBUG:b'ubmrcnn_plane0':0:Got heartbeat message from broker
+```
