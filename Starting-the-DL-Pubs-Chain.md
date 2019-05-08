@@ -147,5 +147,7 @@ usage: start_ublarcvserver_ubmrcnn_worker.py [-h] [-l LOGFILE] [-d]
 Example run command:
 
 ```
-python start_ublarcvserver_ubmrcnn_worker.py -w $PWD -l worker.log -d -m 0 =p 0 -b 1 -t fastx-dev.cluster.tufts.edu -u twongj01 10.246.81.72
+python start_ublarcvserver_ubmrcnn_worker.py -w $PWD -l worker.log -d -m 0 -p 0 -b 1 -t fastx-dev.cluster.tufts.edu -u twongj01 tcp://10.246.81.72:6000
 ```
+
+It should ask for your ssh password to fastx-dev.
