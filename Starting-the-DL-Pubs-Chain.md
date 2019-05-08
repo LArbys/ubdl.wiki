@@ -236,5 +236,10 @@ No special setup done for the server fastx-dev
 ```
 
 Note if you have not setup postgresql certificates for nudot, you will get a permissions error.
+To test your permissions run:
 
-To setup your certs (ask Taritree or someone on slack).
+```
+psql -h nudot.lns.mit.edu -U tufts-pubs procdb_test
+```
+
+You'll get a FATAL ERROR if not setup. To setup your certs (ask Taritree or someone on slack).
