@@ -133,3 +133,19 @@ source setenv.sh
 Then you should be able to run a worker.
 Note, that to pick the gpu, we currently hack the visible devices that pytorch can see.
 
+The options for the worker program are:
+
+```
+usage: start_ublarcvserver_ubmrcnn_worker.py [-h] [-l LOGFILE] [-d]
+                                             [-w WEIGHTS_DIR] [-m MODE]
+                                             [-b BATCH_SIZE] [-n NUM_WORKERS]
+                                             [-t SSH_TUNNEL] [-u SSH_USER]
+                                             [-p PLANE]
+                                             brokeraddr
+```
+
+Example run command:
+
+```
+python start_ublarcvserver_ubmrcnn_worker.py -w $PWD -l worker.log -d -m 0 =p 0 -b 1 -t fastx-dev.cluster.tufts.edu -u twongj01 10.246.81.72
+```
