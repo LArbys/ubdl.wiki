@@ -243,3 +243,47 @@ psql -h nudot.lns.mit.edu -U tufts-pubs procdb_test
 ```
 
 You'll get a FATAL ERROR if not setup. To setup your certs (ask Taritree or someone on slack).
+
+Go to the PUBs database.
+
+Check that your job is running. For example, we can check which jobs are active for the 
+processes going through the `mcc9v12_intrinsicoverlay` dataset.
+
+```
+cd /cluster/tufts/wongjiradlab/larbys/pubs
+./bin/list_projects | grep mcc9v12
+Project  : serverssnetv2_mcc9v12_intrinsicoverlay
+Command  : python dlleepubs/serverssnet/run_process_serverssnetv2.py serverssnetv2_mcc9v12_intrinsicoverlay
+RunTable : mcc9v12_intrinsicoverlay
+SOURCE_PROJECT => taggerv2_mcc9v12_intrinsicoverlay
+FILETABLE => mcc9v12_intrinsicoverlay_paths
+GRID_WORKDIR => /cluster/kappa/90-days-archive/wongjiradlab/larbys/grid_work_dir/serverssnetv2_mcc9v12_intrinsicoverlay
+OUTDIR => /cluster/kappa/90-days-archive/wongjiradlab/larbys/data/db/mcc9v12_intrinsicoverlay/stage1
+```
+
+We want to see a project with the name `mrcncc`, which is not here, so it is off.
+
+To enable:
+
+```
+./sbin/pmod_enable mrcnn_mcc9v12_intrinsicoverlay 1
+```
+
+This ought to activate the Mask R-CNN client jobs for the sample. Check again:
+
+```
+Project  : mrcnn_mcc9v12_intrinsicoverlay
+Command  : python dlleepubs/ubdlserver/run_process_mrcnn.py mrcnn_mcc9v12_intrinsicoverlay
+RunTable : mcc9v12_intrinsicoverlay
+SOURCE_PROJECT => xferinput_mcc9v12_intrinsicoverlay
+FILETABLE => mcc9v12_intrinsicoverlay_paths
+GRID_WORKDIR => /cluster/tufts/wongjiradlab/larbys/grid_work_dir/mrcnn_mcc9v12_intrinsicoverlay
+OUTDIR => /cluster/tufts/wongjiradlab/larbys/data/db/mcc9v12_intrinsicoverlay/ubdlserver
+Project  : serverssnetv2_mcc9v12_intrinsicoverlay
+Command  : python dlleepubs/serverssnet/run_process_serverssnetv2.py serverssnetv2_mcc9v12_intrinsicoverlay
+RunTable : mcc9v12_intrinsicoverlay
+SOURCE_PROJECT => taggerv2_mcc9v12_intrinsicoverlay
+FILETABLE => mcc9v12_intrinsicoverlay_paths
+GRID_WORKDIR => /cluster/kappa/90-days-archive/wongjiradlab/larbys/grid_work_dir/serverssnetv2_mcc9v12_intrinsicoverlay
+OUTDIR => /cluster/kappa/90-days-archive/wongjiradlab/larbys/data/db/mcc9v12_intrinsicoverlay/stage1
+```
