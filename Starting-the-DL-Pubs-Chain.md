@@ -166,3 +166,49 @@ DEBUG:b'ubmrcnn_plane0':0:Sending HEARTBEAT to broker
 DEBUG:b'ubmrcnn_plane0':0:Got message of 3 frames
 DEBUG:b'ubmrcnn_plane0':0:Got heartbeat message from broker
 ```
+
+Also good to check `nvidia-smi` to see the job on the GPU
+
+```
+twongj01@meitner:/media/disk1/larbys/py3_ubdl/ublarcvserver/app/ubmrcnn$ nvidia-smi 
+Wed May  8 14:59:05 2019       
++-----------------------------------------------------------------------------+
+| NVIDIA-SMI 418.39       Driver Version: 418.39       CUDA Version: 10.1     |
+|-------------------------------+----------------------+----------------------+
+| GPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
+|===============================+======================+======================|
+|   0  GeForce GTX 108...  Off  | 00000000:01:00.0  On |                  N/A |
+|  0%   32C    P8    12W / 250W |     30MiB / 11174MiB |      0%      Default |
++-------------------------------+----------------------+----------------------+
+|   1  GeForce GTX 108...  Off  | 00000000:02:00.0 Off |                  N/A |
+|  0%   32C    P8    10W / 250W |      2MiB / 11178MiB |      0%      Default |
++-------------------------------+----------------------+----------------------+
+|   2  GeForce RTX 208...  Off  | 00000000:03:00.0 Off |                  N/A |
+| 41%   32C    P8    33W / 260W |    988MiB / 10989MiB |      0%      Default |
++-------------------------------+----------------------+----------------------+
+                                                                               
++-----------------------------------------------------------------------------+
+| Processes:                                                       GPU Memory |
+|  GPU       PID   Type   Process name                             Usage      |
+|=============================================================================|
+|    0      6027      G   /usr/lib/xorg/Xorg                            27MiB |
+|    2       589      C   python3                                      977MiB |
++-----------------------------------------------------------------------------+
+```
+
+It's on gpu2 taking up 988 Mb for now (will get larger when job goes through).
+
+Now lets start the other workers.  Remember to put one plane per one gpu for now. You need to change the `-m` and `-p` arguments for the GPU and plane, respectively.
+
+Start a new screen (CTRL+A, C)
+```
+cd /media/disk1/larbys/py3_ubdl
+source setenv_meitner.sh
+source configure.sh
+cd ublarcvserver
+source setenv.sh
+cd app/ubmrcnn
+source setenv.sh
+python start_ublarcvserver_ubmrcnn_worker.py -w $PWD -l worker.log -d -m 1 -p 1 -b 1 -t fastx-dev.cluster.tufts.edu -u twongj01 tcp://10.246.81.72:6000
+```
