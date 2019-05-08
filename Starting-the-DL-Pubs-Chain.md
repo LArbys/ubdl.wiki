@@ -87,3 +87,49 @@ You should put in a date and time that looks like:
 Wed, 8 May 2019 14:00:00 -0400
 ```
 
+## Start the workers
+
+### MaskRCNN
+
+These workers are currently working on Meitner.
+
+Log into Meitner.
+
+You'll want to run a job in screen so the process persists: `screen`
+
+First, go the shared code directory and setup ubdl (for python3)
+```
+cd /media/disk1/larbys/py3_ubdl
+source setenv_meitner.sh
+source configure.sh
+```
+
+The setup script should have made your python version default to 3.5.2 and your root point to the one built
+against python3. 
+
+To check:
+
+```
+twongj01@meitner:/media/disk1/larbys/py3_ubdl$ python
+Python 3.5.2 (default, Nov 12 2018, 13:43:14) 
+[GCC 5.4.0 20160609] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> 
+(CRTL+D) to exit python
+```
+
+```
+twongj01@meitner:/media/disk1/larbys/py3_ubdl$ which root
+/usr/local/root6-python3/bin/root
+```
+
+Then go to the mask rcnn folder and setup the environment for this worker application.
+
+```
+cd /media/disk1/larbys/py3_ubdl/ublarcvserver/app/ubmrcnn
+source setenv.sh
+```
+
+Then you should be able to run a worker.
+Note, that to pick the gpu, we currently hack the visible devices that pytorch can see.
+
