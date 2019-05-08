@@ -64,8 +64,8 @@ sbatch submit_broker.sh
 You can check if it's running by:
 
 ```
-[twongj01@fastx-dev ubdlserver]$ squeue | grep ubdl_ser
-  37743758       gpu ubdl_ser twongj01  R       0:07      1 pgpu02
+[username@fastx-dev ubdlserver]$ squeue | grep ubdl_ser
+  37743758       gpu ubdl_ser username  R       0:07      1 pgpu02
 ```
 
 note, if you cannot get a job slot, you can change the machine (but that requires updating worker scripts to use the IP address of the new server machine.)
@@ -110,7 +110,7 @@ against python3.
 To check:
 
 ```
-twongj01@meitner:/media/disk1/larbys/py3_ubdl$ python
+username@meitner:/media/disk1/larbys/py3_ubdl$ python
 Python 3.5.2 (default, Nov 12 2018, 13:43:14) 
 [GCC 5.4.0 20160609] on linux
 Type "help", "copyright", "credits" or "license" for more information.
@@ -119,7 +119,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 ```
 
 ```
-twongj01@meitner:/media/disk1/larbys/py3_ubdl$ which root
+username@meitner:/media/disk1/larbys/py3_ubdl$ which root
 /usr/local/root6-python3/bin/root
 ```
 
@@ -147,10 +147,10 @@ usage: start_ublarcvserver_ubmrcnn_worker.py [-h] [-l LOGFILE] [-d]
                                              brokeraddr
 ```
 
-Example run command:
+Example run command below. Remember to set the logfile name, GPU ID (`-m`), and plane (`-p`). Also change my username to your username (Tufts username and password).
 
 ```
-python start_ublarcvserver_ubmrcnn_worker.py -w $PWD -l worker.log -d -m 0 -p 0 -b 1 -t fastx-dev.cluster.tufts.edu -u twongj01 tcp://10.246.81.72:6000
+python start_ublarcvserver_ubmrcnn_worker.py -w $PWD -l worker_p0.log -d -m 0 -p 0 -b 1 -t fastx-dev.cluster.tufts.edu -u username tcp://10.246.81.72:6000
 ```
 
 It should ask for your ssh password to fastx-dev.
@@ -158,7 +158,7 @@ It should ask for your ssh password to fastx-dev.
 Check the log to see things are working:
 
 ```
-twongj01@meitner:/media/disk1/larbys/py3_ubdl/ublarcvserver/app/ubmrcnn$ tail -f worker.log 
+username@meitner:/media/disk1/larbys/py3_ubdl/ublarcvserver/app/ubmrcnn$ tail -f worker.log 
 ...
 DEBUG:b'ubmrcnn_plane0':0:Got heartbeat message from broker
 DEBUG:b'ubmrcnn_plane0':0:Got message of 3 frames
@@ -173,7 +173,7 @@ DEBUG:b'ubmrcnn_plane0':0:Got heartbeat message from broker
 Also good to check `nvidia-smi` to see the job on the GPU
 
 ```
-twongj01@meitner:/media/disk1/larbys/py3_ubdl/ublarcvserver/app/ubmrcnn$ nvidia-smi 
+username@meitner:/media/disk1/larbys/py3_ubdl/ublarcvserver/app/ubmrcnn$ nvidia-smi 
 Wed May  8 14:59:05 2019       
 +-----------------------------------------------------------------------------+
 | NVIDIA-SMI 418.39       Driver Version: 418.39       CUDA Version: 10.1     |
@@ -213,11 +213,11 @@ cd ublarcvserver
 source configure.sh
 cd app/ubmrcnn
 source setenv.sh
-python start_ublarcvserver_ubmrcnn_worker.py -w $PWD -l worker_p1.log -d -m 1 -p 1 -b 1 -t fastx-dev.cluster.tufts.edu -u twongj01 tcp://10.246.81.72:6000
+python start_ublarcvserver_ubmrcnn_worker.py -w $PWD -l worker_p1.log -d -m 1 -p 1 -b 1 -t fastx-dev.cluster.tufts.edu -u username tcp://10.246.81.72:6000
 ```
 
 for plane 2, replace the last command with:
 
 ```
-python start_ublarcvserver_ubmrcnn_worker.py -w $PWD -l worker_p2.log -d -m 2 -p 2 -b 1 -t fastx-dev.cluster.tufts.edu -u twongj01 tcp://10.246.81.72:6000
+python start_ublarcvserver_ubmrcnn_worker.py -w $PWD -l worker_p2.log -d -m 2 -p 2 -b 1 -t fastx-dev.cluster.tufts.edu -u username tcp://10.246.81.72:6000
 ```
