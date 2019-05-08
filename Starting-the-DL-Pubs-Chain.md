@@ -77,4 +77,13 @@ IP addresses are
 | pgpu02  | 10.246.81.72 |
 | pgpu03  | 10.246.81.73 | 
 
+Update the timestamp for the broker start. Client jobs (should) check this so that they do not submit jobs when the worker and broker are down.
+
+edit: `ubdlserver_broker_start.txt`
+
+You should put in a date and time that looks like:
+
+```
+Wed, 8 May 2019 14:00:00 -0400
+```
 
