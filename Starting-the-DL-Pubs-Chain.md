@@ -221,3 +221,20 @@ for plane 2, replace the last command with:
 ```
 python start_ublarcvserver_ubmrcnn_worker.py -w $PWD -l worker_p2.log -d -m 2 -p 2 -b 1 -t fastx-dev.cluster.tufts.edu -u username tcp://10.246.81.72:6000
 ```
+
+### Run the client
+
+Go back to fast-x.
+
+First, make sure you setup access to the PUBs database.
+
+```
+cd /cluster/tufts/wongjiradlab/larbys/pubs
+source setup_dlleepubs_procdb.sh 
+Setting up PUBS for non-uboonepro account...
+No special setup done for the server fastx-dev
+```
+
+Note if you have not setup postgresql certificates for nudot, you will get a permissions error.
+
+To setup your certs (ask Taritree or someone on slack).
