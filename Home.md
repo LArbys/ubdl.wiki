@@ -7,6 +7,9 @@ This is if you want to build everything yourself.  You also have the option to b
 * dependencies on Ubuntu
 * dependencies on Mac
 
+# Algorithms
+* [TMW's vertexer notes](https://github.com/LArbys/ubdl/wiki/Vertexer-Notes-(tmw))
+
 # Container
 
 * Description of the container for this code and how to get one is [here](https://github.com/larbys/larbys-containers)
